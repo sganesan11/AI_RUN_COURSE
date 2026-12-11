@@ -1,0 +1,6 @@
+timestamp,level,service,message
+2026-12-11T10:00:00Z,info,auth-svc,User login successful
+2026-12-11T10:01:00Z,INFO,auth-svc,Token generated
+2026-12-11T10:02:00Z,warning,,Database connection slow
+2026-12-11T10:03:00Z,invalid-ts,payment-svc,Payment processed
+2026-12-11T10:04:00Z,error,payment-svc,Gateway timeout

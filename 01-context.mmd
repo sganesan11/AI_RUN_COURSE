@@ -1,0 +1,31 @@
+```mermaid
+C4Context
+title System Context Diagram - Meridian Omnichannel Commerce (Phase 1)
+
+Person(customer, "Omnichannel Shopper", "Browses catalog, places click-&-collect orders, and uses the AI availability assistant.")
+Person(associate, "Store Associate", "Manages local inventory stock signals, fulfills reservations, and processes pickup counter transactions.")
+Person(ops, "Marketing & Ops Admin", "Configures promotions, manages catalog metadata, and audits AI availability thresholds.")
+
+Enterprise_Boundary(meridian, "Meridian Retail Group Enterprise") {
+    System(commercePlatform, "Meridian Omnichannel Platform", "Unified headless commerce platform providing responsive web/mobile storefronts, AI availability predictions, checkout, and inventory bridging.")
+}
+
+System_Ext(sap, "SAP ECC ERP", "Legacy enterprise resource planning system managing master inventory, catalog sync, and 15-30 minute batch stock updates across 1,400 stores.")
+System_Ext(crm, "Regional CRM / Customer DBs", "Legacy customer relationship and loyalty databases operating across 22 regional markets.")
+System_Ext(paymentGateway, "Stripe Payment Gateway", "External payment processor handling secure credit card and regional payment methods with PSD2 SCA.")
+System_Ext(authProvider, "Auth0 Identity Provider", "Managed authentication and OAuth2/OIDC identity federation service.")
+System_Ext(notificationService, "SendGrid / Twilio", "External communication gateway for order confirmation, reservation, and pickup SMS/email alerts.")
+
+Rel(customer, commercePlatform, "Browses products, checks AI availability, reserves stock, and checks out", "HTTPS / REST / GraphQL")
+Rel(associate, commercePlatform, "Updates local store stock signals and manages fulfillment queues", "HTTPS / Internal Staff Portal")
+Rel(ops, commercePlatform, "Manages catalog, pricing, and campaign rules", "HTTPS / Admin Dashboard")
+
+Rel(commercePlatform, sap, "Synchronizes master inventory, catalog data, and pushes offline orders", "SAP RFC / OData / Batch File Sync")
+Rel(commercePlatform, crm, "Syncs customer profiles, loyalty points, and purchase history", "REST API / TLS")
+Rel(commercePlatform, paymentGateway, "Authorizes payments and processes transactions", "HTTPS / Webhooks")
+Rel(commercePlatform, authProvider, "Authenticates users and issues tokens", "OIDC / OAuth2 / JWT")
+Rel(commercePlatform, notificationService, "Triggers transactional notifications", "HTTPS / REST API")
+
+Rel(paymentGateway, commercePlatform, "Sends async payment webhook events (SCA status, charge success)", "HTTPS / Inbound Webhook")
+Rel(sap, commercePlatform, "Pushes batch inventory delta updates (15-30 min interval)", "Asynchronous Batch Feed")
+```

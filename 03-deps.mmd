@@ -1,0 +1,52 @@
+```mermaid
+graph TD
+    %% Styling
+    classDef client fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef gateway fill:#bbf,stroke:#333,stroke-width:2px;
+    classDef service fill:#bfb,stroke:#333,stroke-width:2px;
+    classDef datastore fill:#ff9,stroke:#333,stroke-width:2px;
+    classDef external fill:#fbb,stroke:#333,stroke-width:2px;
+
+    %% Nodes
+    posClient[Store POS Client]:::client
+    webApp[Storefront Web App]:::client
+    mobileApp[Storefront Mobile App]:::client
+
+    graphqlGateway[Apollo GraphQL Gateway BFF]:::gateway
+
+    identityService[Identity & Auth Service]:::service
+    cartService[Cart & Reservation Service]:::service
+    availabilityService[AI Availability Assistant Service]:::service
+    checkoutService[Checkout & Payment Service]:::service
+    catalogService[Catalog & Service]:::service
+
+    redisCache[(Redis Inventory Read Cache)]:::datastore
+    orderDb[(PostgreSQL Order DB)]:::datastore
+    orderBus{{Order Event Bus (Kafka)}}:::external
+
+    sap[SAP ECC ERP]:::external
+    stripe[Stripe Payment Gateway]:::external
+
+    %% Synchronous Dependencies (Solid)
+    posClient -->|HTTPS / GraphQL| graphqlGateway
+    webApp -->|HTTPS / GraphQL| graphqlGateway
+    mobileApp -->|HTTPS / GraphQL| graphqlGateway
+
+    graphqlGateway -->|gRPC| identityService
+    graphqlGateway -->|gRPC| cartService
+    graphqlGateway -->|gRPC| availabilityService
+    graphqlGateway -->|gRPC| checkoutService
+    graphqlGateway -->|gRPC| catalogService
+
+    cartService -->|TCP| redisCache
+    availabilityService -->|TCP| redisCache
+    checkoutService -->|PostgreSQL Wire| orderDb
+
+    checkoutService -->|HTTPS Rest| stripe
+
+    %% Asynchronous Dependencies (Dashed)
+    cartService -.->|Kafka Event| orderBus
+    checkoutService -.->|Kafka Event| orderBus
+    orderBus -.->|Batch / ETL| sap
+    redisCache -.->|Batch Poll| sap
+```

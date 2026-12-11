@@ -1,0 +1,68 @@
+- id: NFR-01
+  family: Latency
+  containers:
+    - AI Availability Assistant Service
+    - Redis Inventory Read Cache
+    - Apollo GraphQL Gateway BFF
+  target: Product Page AI Availability p95 < 500ms under 5,000 req/sec load.
+  test_approach: Automated k6 load test executed in CI staging environment measuring end-to-end PDP JSON response times.
+  justification: "estimates whether an item is really collectable... so the shopper avoids a wasted trip."
+
+- id: NFR-02
+  family: Latency
+  containers:
+    - Checkout & Payment Service
+    - Stripe Payment Gateway
+    - Identity & Auth Service
+  target: Cart-to-Checkout p95 < 1500ms in EU including PSD2 SCA processing.
+  test_approach: Automated synthetic checkout run using Playwright and Stripe test cards in staging nightly.
+  justification: "GDPR/CCPA apply to any personalised surface. PSD2 SCA apply to payment paths."
+
+- id: NFR-03
+  family: Reliability
+  containers:
+    - Checkout & Payment Service
+    - Cart & Reservation Service
+    - Order Event Bus
+  target: 99.95% Availability for Core Checkout and Cart Services during peak traffic.
+  test_approach: Continuous uptime monitoring via Prometheus/Datadog synthetic probes against endpoints.
+  justification: "Meridian Retail Group is an omnichannel retailer with 1,400 stores in 22 countries."
+
+- id: NFR-04
+  family: Cost
+  containers:
+    - Storefront Web App
+    - Storefront Mobile App
+    - All Microservice Containers
+  target: Cloud Infrastructure Compute Cost <= €0.012 per completed order.
+  test_approach: Monthly AWS Cost Explorer automated budget anomaly alerts and Kubernetes resource limit audits in CI.
+  justification: "Mid-market omnichannel retailer... balancing margin compression against rising fulfillment costs."
+
+- id: NFR-05
+  family: Security & Compliance
+  containers:
+    - AI Availability Assistant Service
+    - Apollo GraphQL Gateway BFF
+  target: Zero PII in AI Telemetry Path (100% block rate for customer identity, emails, or history).
+  test_approach: Automated static code analysis (Semgrep) scanning AI service payload builders for PII property bindings in CI.
+  justification: "Data: non-PII stock and store metadata go to the AI; customer identity and order history stay out of the AI path."
+
+- id: NFR-06
+  family: Quality
+  containers:
+    - Cart & Reservation Service
+    - Checkout & Payment Service
+    - AI Availability Assistant Service
+  target: Maintainability Index >= 80 and Test Coverage >= 85% across core microservices.
+  test_approach: Automated SonarQube quality gate enforced on every GitHub Pull Request before merge.
+  justification: "junior internal engineering team transitioning from monolithic legacy stacks."
+
+- id: NFR-07
+  family: Reliability
+  containers:
+    - Order & Reservation DB
+    - Inventory Read Cache
+    - Order Event Bus
+  target: RTO < 15 minutes and RPO < 5 minutes for Order DB and Redis inventory caches.
+  test_approach: Quarterly automated disaster recovery failover drills in staging environment with metric logging.
+  justification: "replaces 22 legacy regional commerce stacks with a unified omnichannel platform across 1,400 stores."

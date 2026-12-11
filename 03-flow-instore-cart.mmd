@@ -1,0 +1,41 @@
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Associate as Store Associate (POS)
+    participant POS as Store POS Client
+    participant Gateway as Apollo GraphQL Gateway
+    participant Identity as Identity & Auth Service
+    participant Cart as Cart & Reservation Service
+    participant Redis as Redis Inventory Read Cache
+    participant SAP as SAP ECC ERP (Fallback)
+
+    Note over Associate, SAP: Flow: Store Associate scans customer loyalty QR code to retrieve online cart & live stock at POS (<300ms p95 target)
+
+    Associate->>POS: Scans customer loyalty QR code
+    POS->>Gateway: POST /graphql (query: fetchCartByLoyaltyQR) [p95: 50ms]
+    Gateway->>Identity: Validate QR token & fetch Customer ID [p95: 30ms]
+    Identity-->>Gateway: Return Customer ID & Tenant Context [p95: 15ms]
+    
+    Gateway->>Cart: GET /v1/carts/customer/{id} [p95: 45ms]
+    Cart->>Redis: Query materialised cart & reserved line items [p95: 20ms]
+    Redis-->>Cart: Return cart payload + SKUs [p95: 10ms]
+    
+    loop For Each Item in Cart
+        Cart->>Redis: Check store-level inventory & availability confidence [p95: 15ms]
+        Redis-->>Cart: Return confidence badge & staleness timestamp [p95: 8ms]
+    end
+
+    alt Inventory Cache Hit (Normal Path)
+        Cart-->>Gateway: Return unified cart + live shelf availability [p95: 40ms]
+        Gateway-->>POS: Return GraphQL response (Full Cart + Stock Status) [p95: 45ms]
+        POS-->>Associate: Display online cart & live stock on POS screen [p95: 30ms]
+    else Inventory Cache Miss / Stale (>30 min)
+        Cart->>SAP: Synchronous RFC inventory check fallback [p95: 850ms]
+        SAP-->>Cart: Return synchronous stock status [p95: 800ms]
+        Cart-->>Gateway: Return cart + fallback stock status [p95: 890ms]
+        Gateway-->>POS: Return GraphQL response with staleness warning [p95: 900ms]
+        POS-->>Associate: Display cart with "Stock Unverified — Verify on Shelf" warning [p95: 50ms]
+    end
+
+    Note over Associate, SAP: Architectural Bottleneck & Mitigation: Legacy SAP synchronous fallback introduces an 850ms latency spike on cache misses. Mitigation: Async Redis read replica polling with 5-minute TTL ensures >98% cache hit rate, keeping p95 POS lookup well below 300ms.
+```

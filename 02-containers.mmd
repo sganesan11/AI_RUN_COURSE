@@ -1,0 +1,48 @@
+```mermaid
+C4Container
+title Container Diagram - Meridian Omnichannel Commerce Platform (Phase 1)
+
+Person(customer, "Omnichannel Shopper", "Uses web and mobile apps to shop and reserve stock.")
+
+Enterprise_Boundary(meridian, "Meridian Omnichannel Platform (AWS EKS)") {
+    Container(webApp, "Storefront Web App", "Next.js / React", "Provides responsive e-commerce web storefront and AI availability assistant UI.")
+    Container(mobileApp, "Storefront Mobile App", "React Native", "Provides native mobile shopping and push notifications for click-&-collect.")
+    
+    Container(graphqlGateway, "API Gateway & GraphQL BFF", "Node.js / Apollo Server", "Aggregates backend services, enforces security boundaries, and routes client requests.")
+    
+    Container(catalogService, "Catalog & Search Service", "Go / Elasticsearch", "Manages product catalog, faceted search, and merchandising attributes.")
+    Container(availabilityService, "AI Availability Assistant Service", "Python / FastAPI / PyTorch", "Calculates real-time shelf collectability confidence scores using SAP stock and store pick signals.")
+    Container(cartService, "Cart & Reservation Service", "Go / Redis", "Manages active shopping carts, click-&-collect store reservations, and temporary holds.")
+    Container(checkoutService, "Checkout & Payment Service", "Java / Spring Boot", "Handles checkout orchestration, tax calculation, and PSD2 SCA payment flows.")
+    
+    ContainerQueue(orderEventBus, "Order Event Bus", "Apache Kafka", "Publishes asynchronous order, inventory, and fulfillment events across regional clusters.")
+    ContainerDb(redisInventoryCache, "Inventory Read Cache", "Redis (AWS ElastiCache)", "Stores materialised store inventory read models and AI staleness timestamps to bypass SAP DB locks.")
+    ContainerDb(orderDb, "Order & Reservation DB", "PostgreSQL (AWS RDS)", "Stores persistent order records, customer preferences, and transactional audit logs.")
+}
+
+System_Ext(sap, "SAP ECC ERP", "Legacy ERP managing master stock and batch inventory.")
+System_Ext(paymentGateway, "Stripe Payment Gateway", "External payment processor.")
+System_Ext(authProvider, "Auth0", "Identity provider.")
+
+Rel(customer, webApp, "Visits storefront and interacts with AI availability assistant", "HTTPS")
+Rel(customer, mobileApp, "Uses mobile app for shopping and reservations", "HTTPS")
+
+Rel(webApp, graphqlGateway, "Queries catalog, availability, and cart", "HTTPS / GraphQL")
+Rel(mobileApp, graphqlGateway, "Queries catalog, availability, and cart", "HTTPS / GraphQL")
+
+Rel(graphqlGateway, catalogService, "Fetches product metadata and search results", "gRPC / Internal")
+Rel(graphqlGateway, availabilityService, "Requests AI availability confidence badge and staleness timestamp", "gRPC / Internal")
+Rel(graphqlGateway, cartService, "Manages cart items and store reservation holds", "gRPC / Internal")
+Rel(graphqlGateway, checkoutService, "Initiates checkout and payment tokenization", "gRPC / Internal")
+
+Rel(availabilityService, redisInventoryCache, "Reads materialised store stock and inventory sync timestamps", "TCP / Redis Protocol")
+Rel(cartService, orderEventBus, "Publishes reservation and cart abandoned events", "Kafka Protocol")
+Rel(checkoutService, orderDb, "Persists completed orders and transaction records", "PostgreSQL Wire Protocol")
+Rel(checkoutService, paymentGateway, "Processes secure payments and card tokens", "HTTPS / REST")
+
+Rel(orderEventBus, sap, "Pushes offline order fulfillments and stock delta updates", "Asynchronous Integration Gateway")
+Rel(redisInventoryCache, sap, "Polls and syncs batch inventory data (5-15 min refresh)", "Batch / ETL / RFC")
+Rel(graphqlGateway, authProvider, "Validates JWT tokens and user identity", "OIDC / OAuth2")
+
+Rel(paymentGateway, checkoutService, "Sends async payment webhook confirmation events", "HTTPS / Inbound Webhook")
+```
