@@ -4,17 +4,17 @@ Log Summary CLI Tool (`src/logsum.py`)
 Implemented against `spec.md` using Python standard library only.
 """
 
-import sys
-import csv
 import argparse
+import csv
+import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 def parse_timestamp(ts_str):
     """Parses ISO-8601 UTC timestamps. Returns default sentinel on failure."""
     if not ts_str or not ts_str.strip():
-        return datetime(1970, 1, 1, tzinfo=timezone.utc), True
+        return datetime(1970, 1, 1, tzinfo=UTC), True
     
     # Clean up standard Z notation if needed
     cleaned = ts_str.strip()
@@ -24,11 +24,11 @@ def parse_timestamp(ts_str):
     try:
         dt = datetime.fromisoformat(cleaned)
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
+            dt = dt.replace(tzinfo=UTC)
         return dt, False
     except ValueError:
         sys.stderr.write(f"WARNING: Malformed timestamp encountered: '{ts_str}'. Assigned sentinel 1970-01-01T00:00:00Z.\n")
-        return datetime(1970, 1, 1, tzinfo=timezone.utc), True
+        return datetime(1970, 1, 1, tzinfo=UTC), True
 
 
 def normalise_level(level_str):
@@ -59,9 +59,8 @@ def process_logs(input_file, output_file):
                 sys.stderr.write("ERROR: Input CSV is missing required columns (timestamp, level, service, message).\n")
                 return 2
 
-            row_count = 0
-            for row in reader:
-                row_count += 1
+            
+            for row_count, row in enumerate(reader, start=1):
                 service = normalise_service(row.get("service", ""))
                 level = normalise_level(row.get("level", ""))
                 dt, _ = parse_timestamp(row.get("timestamp", ""))
@@ -78,7 +77,7 @@ def process_logs(input_file, output_file):
     except FileNotFoundError:
         sys.stderr.write(f"ERROR: Input file not found: {input_file}\n")
         return 1
-    except Exception as e:
+    except Exception as e: # noqa: BLE001
         sys.stderr.write(f"ERROR: Failed to read input file: {e}\n")
         return 1
 

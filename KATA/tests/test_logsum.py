@@ -1,8 +1,8 @@
-import pytest
 import csv
 import subprocess
 import sys
 from pathlib import Path
+
 
 def test_empty_input(tmp_path):
     """Empty input file (only headers) outputs empty summary with headers and exit 0."""
@@ -10,11 +10,12 @@ def test_empty_input(tmp_path):
     output_file = tmp_path / "summary.csv"
     
     input_file.write_text("timestamp,level,service,message\n")
-    
+    s
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
-        text=True
+        text=True,
+        check=False
     )
     
     assert result.returncode == 0
@@ -44,7 +45,8 @@ def test_normalisation_and_grouping(tmp_path):
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
-        text=True
+        text=True,
+        check=False
     )
     
     assert result.returncode == 0
@@ -85,7 +87,8 @@ def test_missing_level_and_service(tmp_path):
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
-        text=True
+        text=True,
+        check=False
     )
     
     assert result.returncode == 0
@@ -114,7 +117,8 @@ def test_malformed_timestamp(tmp_path):
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
-        text=True
+        text=True,
+        check=False
     )
     
     assert result.returncode == 0
@@ -140,14 +144,15 @@ def test_bad_input_exit_code(tmp_path):
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--input", str(non_existent), "--output", str(output_file)],
         capture_output=True,
-        text=True
+        text=True,
+        check=False
     )
     
     assert result.returncode == 1
 
 def test_malformed_arguments_exit_code(tmp_path):
     """Invalid CLI arguments or unknown flags exit with code 2."""
-    output_file = tmp_path / "summary.csv"
+    tmp_path / "summary.csv"
     
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--invalid-flag"],
@@ -173,7 +178,8 @@ def test_multiple_services_and_levels(tmp_path):
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
-        text=True
+        text=True,
+        check=False
     )
     
     assert result.returncode == 0
@@ -203,7 +209,8 @@ def test_default_paths(tmp_path, monkeypatch):
         result = subprocess.run(
             [sys.executable, "-m", "logsum.cli"],
             capture_output=True,
-            text=True
+            text=True,
+            check=False
         )
         assert result.returncode in (0, 1) # Depends on environment, but tests CLI execution without flags.
     else:
@@ -215,6 +222,7 @@ def test_default_paths(tmp_path, monkeypatch):
         result = subprocess.run(
             [sys.executable, "-m", "logsum.cli"],
             capture_output=True,
-            text=True
+            text=True,
+            check=False
         )
         assert result.returncode in (0, 1, 2)
