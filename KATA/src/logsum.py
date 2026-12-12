@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Log Summary CLI Tool (`src/logsum.py`)
 Implemented against `spec.md` using Python standard library only.
