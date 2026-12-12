@@ -22,7 +22,7 @@ def test_empty_input(tmp_path):
     input_file.write_text("timestamp,level,service,message\n")
     
     result = subprocess.run(
-        [sys.executable, str(SCRIPT_PATH), "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, str(SCRIPT_PATH), str(input_file), str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -53,7 +53,7 @@ def test_normalisation_and_grouping(tmp_path):
     input_file.write_text(csv_content)
     
     result = subprocess.run(
-        [sys.executable, str(SCRIPT_PATH), "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, str(SCRIPT_PATH), str(input_file), str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -94,7 +94,7 @@ def test_missing_level_and_service(tmp_path):
     input_file.write_text(csv_content)
     
     result = subprocess.run(
-        [sys.executable, str(SCRIPT_PATH), "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, str(SCRIPT_PATH), str(input_file), str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -125,7 +125,7 @@ def test_malformed_timestamp(tmp_path):
     input_file.write_text(csv_content)
     
     result = subprocess.run(
-        [sys.executable, str(SCRIPT_PATH), "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, str(SCRIPT_PATH), str(input_file), str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -152,7 +152,7 @@ def test_bad_input_exit_code(tmp_path):
     output_file = tmp_path / "summary.csv"
     
     result = subprocess.run(
-        [sys.executable, str(SCRIPT_PATH), "--input", str(non_existent), "--output", str(output_file)],
+        [sys.executable, str(SCRIPT_PATH), str(non_existent), str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -187,7 +187,7 @@ def test_multiple_services_and_levels(tmp_path):
     input_file.write_text(csv_content)
     
     result = subprocess.run(
-        [sys.executable, str(SCRIPT_PATH), "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, str(SCRIPT_PATH), str(input_file), str(output_file)],
         capture_output=True,
         text=True,
         check=False
