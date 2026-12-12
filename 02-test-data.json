@@ -1,0 +1,107 @@
+[
+  {
+    "customer_id": "CUST-IT-98214",
+    "order_id": "ORD-2026-MIL-4491",
+    "store_id": "store-milano-01",
+    "payment_method": "Postepay_E-Wallet",
+    "loyalty_number": "LY-IT-8849201"
+  },
+  {
+    "customer_id": "CUST-DE-33109",
+    "order_id": "ORD-2026-MUC-1102",
+    "store_id": "store-munich-04",
+    "payment_method": "SEPA_Instant_Debit",
+    "loyalty_number": "LY-DE-1194025"
+  },
+  {
+    "customer_id": "CUST-JP-77291",
+    "order_id": "ORD-2026-TKO-9921",
+    "store_id": "store-tokyo-02",
+    "payment_method": "Rakuten_Pay",
+    "loyalty_number": "LY-JP-5582910"
+  },
+  {
+    "customer_id": "CUST-UK-44182",
+    "order_id": "ORD-2026-LON-6632",
+    "store_id": "store-london-08",
+    "payment_method": "Apple_Pay_Visa",
+    "loyalty_number": "LY-UK-3310492"
+  },
+  {
+    "customer_id": "CUST-US-11904",
+    "order_id": "ORD-2026-NYC-8840",
+    "store_id": "store-newyork-01",
+    "payment_method": "Klarna_Split_Pay",
+    "loyalty_number": "LY-US-9910423"
+  },
+  {
+    "customer_id": "",
+    "order_id": "ORD-EDGE-01-EMPTY",
+    "store_id": "store-milano-01",
+    "payment_method": "Visa_Credit",
+    "loyalty_number": ""
+  },
+  {
+    "customer_id": "CUST-IT-ACCENT-02",
+    "order_id": "ORD-2026-ROM-IT-Äß",
+    "store_id": "store-rome-03",
+    "payment_method": "Satispay",
+    "loyalty_number": "LY-IT-Äß9910"
+  },
+  {
+    "customer_id": "CUST-JP-KANA-03",
+    "order_id": "ORD-2026-TKO-JP-山田",
+    "store_id": "store-tokyo-01",
+    "payment_method": "Line_Pay",
+    "loyalty_number": "LY-JP-山田001"
+  },
+  {
+    "customer_id": "CUST-CROSS-04",
+    "order_id": "ORD-2026-CROSS-DE-IT",
+    "store_id": "store-munich-04",
+    "payment_method": "Postepay_E-Wallet",
+    "loyalty_number": "LY-DE-IT-MERGE"
+  },
+  {
+    "customer_id": "CUST-MERGE-05",
+    "order_id": "ORD-2026-MERGE-COLLISION",
+    "store_id": "store-paris-02",
+    "payment_method": "Mastercard_Credit",
+    "loyalty_number": "LY-CONFLICT-99"
+  },
+  {
+    "customer_id": "CUST-LONG-06-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "order_id": "ORD-2026-LONG-ID-TEST",
+    "store_id": "store-london-01",
+    "payment_method": "PayPal",
+    "loyalty_number": "LY-LONG-77777777777777777"
+  },
+  {
+    "customer_id": "CUST-EXPIRED-07",
+    "order_id": "ORD-2026-EXPIRED-50H",
+    "store_id": "store-madrid-01",
+    "payment_method": "Visa_Debit",
+    "loyalty_number": "LY-EXPIRED-00"
+  },
+  {
+    "customer_id": "CUST-MALFORMED-08",
+    "order_id": "ORD-2026-BAD-STORE",
+    "store_id": "INVALID-STORE-999",
+    "payment_method": "Unknown_Token_Type",
+    "loyalty_number": "INVALID-FORMAT"
+  },
+  {
+    "customer_id": "CUST-SPLIT-09",
+    "order_id": "ORD-2026-KLARNA-CANCEL",
+    "store_id": "store-berlin-02",
+    "payment_method": "Klarna_Split_Pay",
+    "loyalty_number": "LY-SPLIT-8821"
+  },
+  {
+    "customer_id": "CUST-ARABIC-10",
+    "order_id": "ORD-2026-DXB-AR-محمد",
+    "store_id": "store-dubai-01",
+    "payment_method": "Apple_Pay_Mastercard",
+    "loyalty_number": "LY-AR-محمد44"
+  }
+]
