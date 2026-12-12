@@ -7,10 +7,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT_PATH = REPO_ROOT / "src" / "logsum.py"
 if not SCRIPT_PATH.exists():
-    # Fallback if nested under KATA
     SCRIPT_PATH = REPO_ROOT.parent / "KATA" / "src" / "logsum.py"
 if not SCRIPT_PATH.exists():
-    # Fallback for flat layout
     SCRIPT_PATH = REPO_ROOT / "logsum.py"
 
 
@@ -209,6 +207,38 @@ def test_multiple_services_and_levels(tmp_path):
     assert int(row_map[("users-api", "INFO")]["count"]) == 1
     assert int(row_map[("users-api", "ERROR")]["count"]) == 1
     assert int(row_map[("orders-api", "INFO")]["count"]) == 1
+
+
+def test_min_count_filtering(tmp_path):
+    """Test --min-count N flag filters out groups below threshold N."""
+    input_file = tmp_path / "events.csv"
+    output_file = tmp_path / "summary.csv"
+    
+    csv_content = (
+        "timestamp,level,service,message\n"
+        "2026-03-01T10:00:00Z,INFO,users-api,Login 1\n"
+        "2026-03-01T10:01:00Z,INFO,users-api,Login 2\n"
+        "2026-03-01T10:02:00Z,ERROR,users-api,Error 1\n"
+    )
+    input_file.write_text(csv_content)
+    
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT_PATH), str(input_file), str(output_file), "--min-count", "2"],
+        capture_output=True,
+        text=True,
+        check=False
+    )
+    
+    assert result.returncode == 0
+    
+    with open(output_file, mode="r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        rows = list(reader)
+        
+    assert len(rows) == 1
+    assert rows[0]["service"] == "users-api"
+    assert rows[0]["level"] == "INFO"
+    assert int(rows[0]["count"]) == 2
 
 
 def test_default_paths(tmp_path):
