@@ -13,7 +13,7 @@ def test_empty_input(tmp_path):
     input_file.write_text("timestamp,level,service,message\n")
     
     result = subprocess.run(
-        [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, "-m", "KATA/src/logsum.py", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -45,7 +45,7 @@ def test_normalisation_and_grouping(tmp_path):
     input_file.write_text(csv_content)
     
     result = subprocess.run(
-        [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, "-m", "KATA/src/logsum.py", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -88,7 +88,7 @@ def test_missing_level_and_service(tmp_path):
     input_file.write_text(csv_content)
     
     result = subprocess.run(
-        [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, "-m", "KATA/src/logsum.py", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -118,7 +118,7 @@ def test_malformed_timestamp(tmp_path):
     input_file.write_text(csv_content)
     
     result = subprocess.run(
-        [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, "-m", "KATA/src/logsum.py", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -145,7 +145,7 @@ def test_bad_input_exit_code(tmp_path):
     output_file = tmp_path / "summary.csv"
     
     result = subprocess.run(
-        [sys.executable, "-m", "logsum.cli", "--input", str(non_existent), "--output", str(output_file)],
+        [sys.executable, "-m", "KATA/src/logsum.py", "--input", str(non_existent), "--output", str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -158,7 +158,7 @@ def test_malformed_arguments_exit_code(tmp_path):
     tmp_path / "summary.csv"
     
     result = subprocess.run(
-        [sys.executable, "-m", "logsum.cli", "--invalid-flag"],
+        [sys.executable, "-m", "KATA/src/logsum.py", "--invalid-flag"],
         capture_output=True,
         text=True,
         check=False
@@ -180,7 +180,7 @@ def test_multiple_services_and_levels(tmp_path):
     input_file.write_text(csv_content)
     
     result = subprocess.run(
-        [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
+        [sys.executable, "-m", "KATA/src/logsum.py", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
         text=True,
         check=False
@@ -212,7 +212,7 @@ def test_default_paths(tmp_path, monkeypatch):
     events_path = Path("data/events.csv")
     if events_path.exists():
         result = subprocess.run(
-            [sys.executable, "-m", "logsum.cli"],
+            [sys.executable, "-m", "KATA/src/logsum.py"],
             capture_output=True,
             text=True,
             check=False
@@ -225,9 +225,11 @@ def test_default_paths(tmp_path, monkeypatch):
             del sys.modules["logsum.cli"]
         # Just check that calling with no args attempts default paths or exits cleanly
         result = subprocess.run(
-            [sys.executable, "-m", "logsum.cli"],
+            [sys.executable, "-m", "KATA/src/logsum.py"],
             capture_output=True,
             text=True,
             check=False
         )
+
+        
         assert result.returncode in (0, 1, 2)
