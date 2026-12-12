@@ -5,12 +5,13 @@ from pathlib import Path
 
 
 def test_empty_input(tmp_path):
+    import sys
     """Empty input file (only headers) outputs empty summary with headers and exit 0."""
     input_file = tmp_path / "empty.csv"
     output_file = tmp_path / "summary.csv"
     
     input_file.write_text("timestamp,level,service,message\n")
-    s
+    
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--input", str(input_file), "--output", str(output_file)],
         capture_output=True,
@@ -30,6 +31,7 @@ def test_empty_input(tmp_path):
         assert "count" in lines[0]
 
 def test_normalisation_and_grouping(tmp_path):
+    import sys
     """Test grouping, level uppercase normalisation, and service lowercase/whitespace normalisation."""
     input_file = tmp_path / "events.csv"
     output_file = tmp_path / "summary.csv"
@@ -74,6 +76,7 @@ def test_normalisation_and_grouping(tmp_path):
     assert warn_row["last_seen"] == "2026-01-01T11:00:00Z"
 
 def test_missing_level_and_service(tmp_path):
+    import sys
     """Test missing or empty level (normalised to UNKNOWN) and missing service (normalised to unknown-service)."""
     input_file = tmp_path / "events.csv"
     output_file = tmp_path / "summary.csv"
@@ -157,7 +160,8 @@ def test_malformed_arguments_exit_code(tmp_path):
     result = subprocess.run(
         [sys.executable, "-m", "logsum.cli", "--invalid-flag"],
         capture_output=True,
-        text=True
+        text=True,
+        check=False
     )
     
     assert result.returncode == 2
@@ -200,6 +204,7 @@ def test_multiple_services_and_levels(tmp_path):
     assert int(row_map[("orders-api", "INFO")]["count"]) == 1
 
 def test_default_paths(tmp_path, monkeypatch):
+    import sys
     """Test default CLI invocation without explicit flags using data/events.csv and data/summary.csv if present or mockable."""
     # We can test that running with default paths works or creates files in data/ if data/events.csv exists,
     # or test argument parsing defaults.

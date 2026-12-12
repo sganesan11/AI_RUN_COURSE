@@ -93,7 +93,7 @@ def process_logs(input_file, output_file):
                 last_str = data["last_seen"].isoformat().replace("+00:00", "Z") if data["last_seen"] else ""
                 writer.writerow([service, level, data["count"], first_str, last_str])
 
-    except Exception as e:
+    except Exception as e: # noqa: BLE001
         sys.stderr.write(f"ERROR: Failed to write output file: {e}\n")
         return 1
 
