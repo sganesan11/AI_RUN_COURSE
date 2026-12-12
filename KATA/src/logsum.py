@@ -1,19 +1,20 @@
+
 """
 Log Summary CLI Tool (`src/logsum.py`)
 Implemented against `spec.md` using Python standard library only.
 """
 
-import sys
-import csv
 import argparse
+import csv
+import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 def parse_timestamp(ts_str):
     """Parses ISO-8601 UTC timestamps. Returns default sentinel on failure."""
     if not ts_str or not ts_str.strip():
-        return datetime(1970, 1, 1, tzinfo=timezone.utc), True
+        return datetime(1970, 1, 1, tzinfo=UTC), True
     
     cleaned = ts_str.strip()
     if cleaned.endswith('Z'):
@@ -22,11 +23,11 @@ def parse_timestamp(ts_str):
     try:
         dt = datetime.fromisoformat(cleaned)
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
+            dt = dt.replace(tzinfo=UTC)
         return dt, False
     except ValueError:
         sys.stderr.write(f"WARNING: Malformed timestamp encountered: '{ts_str}'. Assigned sentinel 1970-01-01T00:00:00Z.\n")
-        return datetime(1970, 1, 1, tzinfo=timezone.utc), True
+        return datetime(1970, 1, 1, tzinfo=UTC), True
 
 
 def normalise_level(level_str):
