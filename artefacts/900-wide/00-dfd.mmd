@@ -1,0 +1,27 @@
+graph TD
+    User([User / External Client])
+
+    subgraph TB1 ["Trust Boundary 1: External Perimeter"]
+        Gateway[API Gateway / Load Balancer]
+    end
+
+    subgraph TB2 ["Trust Boundary 2: Internal Application & Data Core"]
+        CartAPI[cart-api Microservice]
+        
+        subgraph DBStore ["Data Store"]
+            Postgres[(Postgres Database)]
+            Redis[(Redis Cache)]
+        end
+    end
+
+    ThirdParty[EPAM DIAL AI Gateway / LLM]
+
+    %% Data Flows
+    User -->|HTTPS Request (untrusted)| Gateway
+    Gateway -->|Authenticated API Request| CartAPI
+    CartAPI -->|Read / Write Session Data| Redis
+    CartAPI -->|Read / Write Customer Orders| Postgres
+    CartAPI -->|Summarise Prompt (API Call)| ThirdParty
+    ThirdParty -->|LLM Response| CartAPI
+    CartAPI -->|HTTPS Response| Gateway
+    Gateway -->|HTTPS Response| User
