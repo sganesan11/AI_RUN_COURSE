@@ -1,0 +1,37 @@
+%% Level-1 DFD: Meridian Cart & Checkout Service (cart-api)
+%% Source: ../00-dfd.mmd only (scope chosen by user, 2026-12-14).
+%% Store Associate / POS from ../01-threats.md is deliberately out of scope.
+%% Element IDs (E*, P*, DS*, F*) are referenced by 00-assets.md, 01-threats.md and 02-risks.xlsx.
+%% Sensitive flows are drawn as thick red links.
+
+graph TD
+    E1(["E1: User / External Client"])
+    E2(["E2: EPAM DIAL AI Gateway / LLM (third party)"])
+
+    subgraph TB1 ["Trust Boundary 1: External Perimeter"]
+        P1["P1: API Gateway / Load Balancer"]
+    end
+
+    subgraph TB2 ["Trust Boundary 2: Internal Application & Data Core"]
+        P2["P2: cart-api Microservice"]
+        DS1[("DS1: Postgres Database - customer orders")]
+        DS2[("DS2: Redis Cache - session data")]
+    end
+
+    E1 -->|"F1: HTTPS request (untrusted)"| P1
+    P1 -->|"F2: Authenticated API request"| P2
+    P2 <-->|"F3: Read/write session data"| DS2
+    P2 <-->|"F4: Read/write customer orders"| DS1
+    P2 -->|"F5: Summarise prompt (API call), crosses TB2"| E2
+    E2 -->|"F6: LLM response (untrusted)"| P2
+    P2 -->|"F7: HTTPS response"| P1
+    P1 -->|"F8: HTTPS response"| E1
+
+    %% Sensitive flows: F1 credentials/PII, F2 identity + PII, F3 session tokens,
+    %% F4 order PII, F5 customer data leaving the trust boundary
+    linkStyle 0,1,2,3,4 stroke:#c0392b,stroke-width:3px
+
+    classDef ext fill:#fdf2e9,stroke:#ca6f1e
+    classDef store fill:#eaf2f8,stroke:#2471a3
+    class E1,E2 ext
+    class DS1,DS2 store
