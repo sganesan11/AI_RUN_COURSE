@@ -1,0 +1,6 @@
+original_row,rejection_reason,rejected_at
+"{""order_id"": """", ""customer_id"": ""103"", ""order_date"": ""2026-12-14"", ""product_category"": ""Grocery"", ""amount"": ""250.75"", ""quantity"": ""5"", ""status"": ""Pending""}",null order_id,2026-12-13T22:47:15.151694+00:00
+"{""order_id"": """", ""customer_id"": ""104"", ""order_date"": ""2026-12-14"", ""product_category"": ""Electronics"", ""amount"": ""3000.00"", ""quantity"": ""1"", ""status"": ""Completed""}",null order_id,2026-12-13T22:47:15.151694+00:00
+"{""order_id"": """", ""customer_id"": ""105"", ""order_date"": ""2026-12-14"", ""product_category"": ""Home"", ""amount"": ""1200.00"", ""quantity"": ""2"", ""status"": ""Completed""}",null order_id,2026-12-13T22:47:15.151694+00:00
+"{""order_id"": """", ""customer_id"": ""106"", ""order_date"": ""2026-12-14"", ""product_category"": ""Clothing"", ""amount"": ""500.00"", ""quantity"": ""1"", ""status"": ""Pending""}",null order_id,2026-12-13T22:47:15.151694+00:00
+"{""order_id"": """", ""customer_id"": ""107"", ""order_date"": ""2026-12-14"", ""product_category"": ""Grocery"", ""amount"": ""100.00"", ""quantity"": ""2"", ""status"": ""Completed""}",null order_id,2026-12-13T22:47:15.151694+00:00

@@ -1,0 +1,151 @@
+# Retail Daily Sales Data Contract
+# Schema version: 1.0.0
+# Approved by: PENDING - Data Product Owner
+
+apiVersion: v3.1.0
+kind: DataContract
+
+id: retail-daily-sales-contract
+name: Retail Daily Sales Data Contract
+version: 1.0.0
+status: active
+
+description:
+  purpose: >
+    Provides daily aggregated retail sales
+    by order date and product category.
+
+  usage: >
+    Supports sales reporting, revenue analysis,
+    category performance and downstream analytics.
+
+team:
+  name: Retail Data Engineering
+  members:
+    - username: data-product-owner
+      role: Owner
+      description: >
+        Human owner responsible for contract
+        approval and consumer communication.
+        Actual person must be assigned.
+
+servers:
+  - server: retail-duckdb
+    type: duckdb
+    environment: dev
+    database: retail_data.duckdb
+
+schema:
+  - name: gold_daily_sales
+    logicalType: object
+    physicalType: table
+
+    description: >
+      Daily sales aggregated at the grain
+      of order_date and product_category.
+
+    properties:
+
+      - name: daily_sales_id
+        logicalType: integer
+        physicalType: BIGINT
+        required: true
+        description: Unique daily sales record identifier.
+
+      - name: order_date
+        logicalType: date
+        physicalType: DATE
+        required: true
+        description: Business date of the sales aggregation.
+
+        quality:
+          - id: order_date_not_null
+            type: library
+            metric: nullValues
+            mustBe: 0
+            description: Order date must never be null.
+
+      - name: product_category
+        logicalType: string
+        physicalType: VARCHAR
+        required: true
+        description: Product category for the daily aggregate.
+
+      - name: order_count
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        description: Number of orders for the category and date.
+
+      - name: total_quantity
+        logicalType: integer
+        physicalType: INTEGER
+        required: true
+        description: Total units sold.
+
+      - name: total_revenue
+        logicalType: number
+        physicalType: DOUBLE
+        required: true
+        description: Total revenue for the aggregation.
+
+      - name: average_order_value
+        logicalType: number
+        physicalType: DOUBLE
+        required: false
+        description: Average revenue per order.
+
+      - name: created_at
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        description: Timestamp when the record was created.
+
+      - name: updated_at
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: false
+        description: Timestamp of the latest record update.
+
+    quality:
+
+      - id: order_count_positive
+        type: sql
+        query: >
+          SELECT COUNT(*)
+          FROM gold_daily_sales
+          WHERE order_count <= 0
+        mustBe: 0
+        description: >
+          Every daily sales aggregate must
+          contain at least one order.
+
+      - id: daily_sales_unique_grain
+        type: library
+        metric: duplicateValues
+        mustBe: 0
+        arguments:
+          properties:
+            - order_date
+            - product_category
+        description: >
+          Order date and product category
+          must uniquely identify each aggregate.
+
+slaProperties:
+
+  - id: daily_sales_freshness
+    property: latency
+    value: 24
+    unit: h
+    element: gold_daily_sales.order_date
+    description: >
+      Daily sales data must be available
+      within 24 hours of the business date.
+
+  - id: daily_sales_availability
+    property: availability
+    value: 99
+    unit: percent
+    description: >
+      Target data-product availability is 99%.

@@ -1,0 +1,34 @@
+name: "daily_sales_by_category"
+fullyQualifiedName: "gold.retail.daily_sales_by_category"
+displayName: "Daily Sales by Category"
+description: "Aggregated daily net sales revenue, total units sold, and transaction counts categorized by product merchandise category across all regional retail stores."
+owner:
+  name: "Elena Rostova"
+  team: "Omnichannel Analytics & Data Engineering"
+columns:
+  - name: "sale_date"
+  - dataType: "DATE"
+  - description: "The calendar date when the retail transactions occurred."
+  - tags: ["non-pii"]
+  - name: "category_name"
+  - dataType: "VARCHAR(64)"
+  - description: "The standardized product merchandise category (e.g., Apparel, Electronics, Home Goods)."
+  - tags: ["non-pii"]
+  - name: "total_net_sales"
+  - dataType: "DECIMAL(12,2)"
+  - description: "Total net revenue generated in Euros after deducting promotional discounts and returned items."
+  - tags: ["financial", "non-pii"]
+  - name: "units_sold"
+  - dataType: "INTEGER"
+  - description: "Total quantity of individual product items sold within the category on this date."
+  - tags: ["non-pii"]
+  - name: "transaction_count"
+  - dataType: "INTEGER"
+  - description: "Total number of distinct completed customer purchase checkouts containing items from this category."
+  - tags: ["non-pii"]
+dataProducts:
+  - "Omnichannel Retail Reporting"
+retentionPeriod: "P7Y"
+tier: "Tier1"
+sourceUrl: "s3://meridian-gold-layer-eu-central-1/retail/daily_sales_by_category/"
+updatedAt: "2026-12-14T03:00:00Z"

@@ -1,0 +1,6 @@
+order_id,customer_id,order_date,product_category,amount,quantity,status
+ORD001,101,2026-12-14,Electronics,1500.50,1,Completed
+ORD002,102,2026-12-14,Clothing,750.00,2,Completed
+ORD003,103,2026-12-14,Grocery,250.75,5,Pending
+ORD004,104,2026-12-14,Electronics,3000.00,1,Completed
+ORD005,105,2026-12-14,Home,1200.00,2,Completed

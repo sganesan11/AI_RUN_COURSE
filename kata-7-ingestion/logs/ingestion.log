@@ -1,0 +1,75 @@
+2026-12-14 04:08:34,125 INFO Batch ingestion started
+2026-12-14 04:08:34,136 INFO Source read successful
+2026-12-14 04:08:34,136 INFO Schema and type validation passed
+2026-12-14 04:08:34,136 INFO Volume validation passed: 5 rows
+2026-12-14 04:10:27,823 INFO Batch ingestion started
+2026-12-14 04:10:27,823 INFO Source read successful
+2026-12-14 04:10:27,823 INFO Schema and type validation passed
+2026-12-14 04:10:27,837 INFO Volume validation passed: 5 rows
+2026-12-14 04:10:27,837 INFO Freshness validation passed
+2026-12-14 04:10:28,450 INFO Loaded 5 valid rows into bronze
+2026-12-14 04:10:28,475 INFO Checkpoint written: C:\Users\SrividhyaGanesan\OneDrive - EPAM\Sri\AI_RUN\AI_RUN_COURSE\kata-7-ingestion\checkpoints\last_successful.json
+2026-12-14 04:10:28,475 INFO Batch completed. Valid=5 Rejected=0 NewLoad=True
+2026-12-14 04:16:03,470 INFO Batch ingestion started
+2026-12-14 04:16:03,470 INFO Source read successful
+2026-12-14 04:16:40,668 INFO Batch ingestion started
+2026-12-14 04:16:40,669 INFO Source read successful
+2026-12-14 04:16:40,669 INFO Schema and type validation passed
+2026-12-14 04:16:40,669 INFO Volume validation passed: 5 rows
+2026-12-14 04:16:40,673 INFO Freshness validation passed
+2026-12-14 04:16:41,207 INFO Batch already processed: 59d47e2e87cf81f1712d0b420418aa6c
+2026-12-14 04:16:41,211 INFO Batch completed. Valid=5 Rejected=0 NewLoad=False
+2026-12-14 04:17:15,134 INFO Batch ingestion started
+2026-12-14 04:17:15,134 INFO Source read successful
+2026-12-14 04:17:15,134 INFO Schema and type validation passed
+2026-12-14 04:17:15,134 INFO Volume validation passed: 7 rows
+2026-12-14 04:17:15,151 INFO Freshness validation passed
+2026-12-14 04:17:15,153 WARNING Dead-letter queue created: 5 records
+2026-12-14 04:17:15,691 INFO Loaded 2 valid rows into bronze
+2026-12-14 04:17:15,714 INFO Checkpoint written: C:\Users\SrividhyaGanesan\OneDrive - EPAM\Sri\AI_RUN\AI_RUN_COURSE\kata-7-ingestion\checkpoints\last_successful.json
+2026-12-14 04:17:15,714 INFO Batch completed. Valid=2 Rejected=5 NewLoad=True
+2026-12-14 04:18:24,149 INFO Batch ingestion started
+2026-12-14 04:18:24,149 INFO Source read successful
+2026-12-14 04:18:24,149 INFO Schema and type validation passed
+2026-12-14 04:18:24,151 INFO Volume validation passed: 5 rows
+2026-12-14 04:18:24,154 INFO Freshness validation passed
+2026-12-14 04:18:24,551 INFO Batch already processed: 59d47e2e87cf81f1712d0b420418aa6c
+2026-12-14 04:18:24,555 INFO Batch completed. Valid=5 Rejected=0 NewLoad=False
+2026-12-14 04:19:04,228 INFO Batch ingestion started
+2026-12-14 04:19:04,229 WARNING Retry attempt 1 in 2 seconds: [Errno 2] No such file or directory: 'C:\\Users\\SrividhyaGanesan\\OneDrive - EPAM\\Sri\\AI_RUN\\AI_RUN_COURSE\\kata-7-ingestion\\source\\transactions_batch.csv'
+2026-12-14 04:19:06,230 WARNING Retry attempt 2 in 4 seconds: [Errno 2] No such file or directory: 'C:\\Users\\SrividhyaGanesan\\OneDrive - EPAM\\Sri\\AI_RUN\\AI_RUN_COURSE\\kata-7-ingestion\\source\\transactions_batch.csv'
+2026-12-14 04:19:10,232 WARNING Retry attempt 3 in 8 seconds: [Errno 2] No such file or directory: 'C:\\Users\\SrividhyaGanesan\\OneDrive - EPAM\\Sri\\AI_RUN\\AI_RUN_COURSE\\kata-7-ingestion\\source\\transactions_batch.csv'
+2026-12-14 04:20:08,530 INFO Batch ingestion started
+2026-12-14 04:20:08,530 INFO Source read successful
+2026-12-14 04:20:08,530 INFO Schema and type validation passed
+2026-12-14 04:20:08,530 INFO Volume validation passed: 5 rows
+2026-12-14 04:20:08,540 INFO Freshness validation passed
+2026-12-14 04:20:08,963 INFO Batch already processed: 59d47e2e87cf81f1712d0b420418aa6c
+2026-12-14 04:20:08,965 INFO Batch completed. Valid=5 Rejected=0 NewLoad=False
+2026-12-14 04:20:52,561 INFO Batch ingestion started
+2026-12-14 04:20:52,561 WARNING Retry attempt 1 in 2 seconds: [Errno 2] No such file or directory: 'C:\\Users\\SrividhyaGanesan\\OneDrive - EPAM\\Sri\\AI_RUN\\AI_RUN_COURSE\\kata-7-ingestion\\source\\transactions_batch.csv'
+2026-12-14 04:20:54,576 WARNING Retry attempt 2 in 4 seconds: [Errno 2] No such file or directory: 'C:\\Users\\SrividhyaGanesan\\OneDrive - EPAM\\Sri\\AI_RUN\\AI_RUN_COURSE\\kata-7-ingestion\\source\\transactions_batch.csv'
+2026-12-14 04:20:58,577 WARNING Retry attempt 3 in 8 seconds: [Errno 2] No such file or directory: 'C:\\Users\\SrividhyaGanesan\\OneDrive - EPAM\\Sri\\AI_RUN\\AI_RUN_COURSE\\kata-7-ingestion\\source\\transactions_batch.csv'
+2026-12-14 04:21:40,406 INFO Batch ingestion started
+2026-12-14 04:21:40,408 INFO Source read successful
+2026-12-14 04:21:40,408 INFO Schema and type validation passed
+2026-12-14 04:21:40,408 INFO Volume validation passed: 5 rows
+2026-12-14 04:21:40,414 INFO Freshness validation passed
+2026-12-14 04:21:40,891 INFO Batch already processed: 59d47e2e87cf81f1712d0b420418aa6c
+2026-12-14 04:21:40,895 INFO Batch completed. Valid=5 Rejected=0 NewLoad=False
+2026-12-14 04:23:30,078 INFO Batch ingestion started
+2026-12-14 04:23:30,080 WARNING Retry attempt 1 in 2 seconds: [Errno 2] No such file or directory: 'C:\\Users\\SrividhyaGanesan\\OneDrive - EPAM\\Sri\\AI_RUN\\AI_RUN_COURSE\\kata-7-ingestion\\source\\transactions_batch.csv'
+2026-12-14 04:23:32,081 WARNING Retry attempt 2 in 4 seconds: [Errno 2] No such file or directory: 'C:\\Users\\SrividhyaGanesan\\OneDrive - EPAM\\Sri\\AI_RUN\\AI_RUN_COURSE\\kata-7-ingestion\\source\\transactions_batch.csv'
+2026-12-14 04:23:36,082 INFO Source read successful
+2026-12-14 04:23:36,082 INFO Schema and type validation passed
+2026-12-14 04:23:36,082 INFO Volume validation passed: 5 rows
+2026-12-14 04:23:36,089 INFO Freshness validation passed
+2026-12-14 04:23:36,554 INFO Batch already processed: 59d47e2e87cf81f1712d0b420418aa6c
+2026-12-14 04:23:36,558 INFO Batch completed. Valid=5 Rejected=0 NewLoad=False
+2026-12-14 04:24:15,288 INFO Batch ingestion started
+2026-12-14 04:24:15,291 INFO Source read successful
+2026-12-14 04:24:15,291 INFO Schema and type validation passed
+2026-12-14 04:24:15,292 INFO Volume validation passed: 5 rows
+2026-12-14 04:24:15,294 INFO Freshness validation passed
+2026-12-14 04:24:15,810 INFO Batch already processed: 59d47e2e87cf81f1712d0b420418aa6c
+2026-12-14 04:24:15,810 INFO Batch completed. Valid=5 Rejected=0 NewLoad=False

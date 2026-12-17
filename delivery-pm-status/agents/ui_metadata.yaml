@@ -1,0 +1,3 @@
+interface:
+  display_name: "Delivery PM Status"
+  short_description: "Weekly delivery health, AI adoption, and steering actions"
